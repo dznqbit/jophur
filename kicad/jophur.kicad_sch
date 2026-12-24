@@ -5,7 +5,7 @@
 	(uuid "faf1feab-7cbf-4037-a48d-1612cd41d43f")
 	(paper "A4")
 	(lib_symbols
-		(symbol "Adafruit-Feather-RP2040:Adafruit-Feather-RP2040"
+		(symbol "jophur:Adafruit-Feather-RP2040"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -6175,7 +6175,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Adafruit-Feather-RP2040:Adafruit-Feather-RP2040")
+		(lib_id "jophur:Adafruit-Feather-RP2040")
 		(at 72.39 55.88 0)
 		(unit 1)
 		(body_style 1)

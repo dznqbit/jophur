@@ -27,6 +27,15 @@ kicad-cli sch export pdf -o /tmp/jophur.pdf jophur.kicad_sch
 kicad-cli pcb drc --schematic-parity -o /tmp/drc.rpt jophur.kicad_pcb
 ```
 
+Libraries:
+
+- Stock KiCad libraries for standard parts.
+- Anything custom goes in the project library `jophur`:
+  symbols in `kicad/lib/jophur.kicad_sym`, footprints in
+  `kicad/lib/jophur.pretty/`, registered via `kicad/sym-lib-table` and
+  `kicad/fp-lib-table` (`${KIPRJMOD}` paths). Don't reference libraries that
+  live outside the repo.
+
 Rules:
 
 - **Never edit a `.kicad_sch` / `.kicad_pcb` while it is open in KiCad.** A lock
