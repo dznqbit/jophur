@@ -1,6 +1,6 @@
 # AGENTS.md
 
-jophur is a foot-controller MIDI "message blaster" for quickly switching device
+jophur is a MIDI "message blaster" for quickly switching device
 patches during a set. The repo has two halves:
 
 | Path | What |
@@ -8,7 +8,7 @@ patches during a set. The repo has two halves:
 | `circuit-python/` | Firmware (CircuitPython). `code.py` is the entry point; project code is in `lib/jophur/`; everything else in `lib/` is vendored Adafruit `.mpy` bundles. |
 | `kicad/` | Hardware: KiCad 10 project (`jophur.kicad_sch`, `jophur.kicad_pcb`). |
 
-## Division of labour
+## Division of labor
 
 - **Agent:** schematic edits, footprint/value assignment, libraries, ERC, BOM,
   netlists, exports, schematic→PCB sync, DRC, fab outputs, design review.
@@ -16,15 +16,15 @@ patches during a set. The repo has two halves:
 
 ## KiCad
 
-The CLI is not on PATH:
+`kicad-cli` should be on PATH (if not, it's at
+`/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`):
 
 ```sh
-KICAD_CLI=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
 cd kicad
-$KICAD_CLI sch erc --severity-all -o /tmp/erc.rpt jophur.kicad_sch
-$KICAD_CLI sch export bom -o /tmp/bom.csv jophur.kicad_sch
-$KICAD_CLI sch export pdf -o /tmp/jophur.pdf jophur.kicad_sch
-$KICAD_CLI pcb drc --schematic-parity -o /tmp/drc.rpt jophur.kicad_pcb
+kicad-cli sch erc --severity-all -o /tmp/erc.rpt jophur.kicad_sch
+kicad-cli sch export bom -o /tmp/bom.csv jophur.kicad_sch
+kicad-cli sch export pdf -o /tmp/jophur.pdf jophur.kicad_sch
+kicad-cli pcb drc --schematic-parity -o /tmp/drc.rpt jophur.kicad_pcb
 ```
 
 Rules:
