@@ -89,6 +89,15 @@ uv run python <script>.py  # build the model, write STEP/DXF to out/
 - Design within SendCutSend's published limits (bend radii, minimum flange,
   hole-to-bend distance) for the chosen material and thickness.
 
+## CI
+
+GitHub Actions in `.github/workflows/`, each run only when its folder changes:
+
+- `kicad.yml`: ERC (fails on any violation) in the `kicad/kicad:10.0` image;
+  schematic PDF and BOM uploaded as the `kicad-schematic` artifact.
+- `firmware.yml`: pytest with coverage, and pylint with `--fail-under=8`
+  (raise the threshold as the code is cleaned up).
+
 ## Git
 
 - Work on a branch; `main` is the PR base.

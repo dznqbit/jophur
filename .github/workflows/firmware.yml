@@ -1,0 +1,33 @@
+name: Firmware
+
+on:
+  push:
+    paths:
+      - "circuit-python/**"
+      - ".github/workflows/firmware.yml"
+  pull_request:
+    paths:
+      - "circuit-python/**"
+      - ".github/workflows/firmware.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: circuit-python
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install
+        run: uv sync --locked
+
+      - name: Tests
+        run: uv run pytest --cov=lib/jophur --cov-report=term
+
+      - name: Lint
+        # Regression guard: fails if the score drops. Raise as code is cleaned up.
+        run: uv run pylint --fail-under=8 code.py lib/jophur
