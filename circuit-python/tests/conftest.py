@@ -1,21 +1,49 @@
-from pathlib import Path
-import sys
-
-path = f"%s" % Path(__file__).parents[1].resolve()
-sys.path.append(path)
-
 """
+Test setup for running jophur's CircuitPython code on desktop Python.
+
+CircuitPython-only modules and the vendored Adafruit .mpy libraries can't be
+imported on desktop Python, so they are replaced with MagicMocks.
+
 Kudos https://ntoll.org/article/circuitpython-tests/
 """
+from pathlib import Path
 import sys
 from unittest.mock import MagicMock
 
-# Add fully qualified namespace paths to things that are imported, but which
-# should be mocked away. For instance, modules which are available in
-# CircuitPython but not standard Python.
+ROOT = Path(__file__).parents[1].resolve()
+
+# Firmware imports modules both as `lib.jophur.x` (needs the circuit-python/
+# root on the path) and as `jophur.x` (on the board, lib/ is on the path).
+# Append, so the standard library still wins over lib/'s CircuitPython ports
+# (e.g. lib/asyncio).
+sys.path.append(str(ROOT))
+sys.path.append(str(ROOT / "lib"))
+
+# Fully qualified names of modules to mock away. Parent packages are mocked
+# automatically.
 MOCK_MODULES = [
-    # "adafruit_ble.BLERadio",
-    # "adafruit_ble.advertising.adafruit.AdafruitRadio",
+    # CircuitPython built-ins
+    "alarm",
+    "analogio",
+    "board",
+    "busio",
+    "digitalio",
+    "displayio",
+    "keypad",
+    "rotaryio",
+    "terminalio",
+    "ulab",
+    "usb_midi",
+    # Vendored Adafruit libraries (.mpy in lib/)
+    "adafruit_display_text.label",
+    "adafruit_displayio_ssd1306",
+    "adafruit_midi.control_change",
+    "adafruit_midi.midi_message",
+    "adafruit_midi.note_off",
+    "adafruit_midi.note_on",
+    "adafruit_midi.pitch_bend",
+    "adafruit_midi.program_change",
+    "adafruit_midi.timing_clock",
 ]
 
 
@@ -39,7 +67,8 @@ def pytest_runtest_setup(item):
     """
     Called immediately before any test function is called.
     Recreates afresh the mocked away modules so state between tests remains
-    isolated.
+    isolated. (Modules already imported keep the mocks they were imported
+    with.)
     """
     mock_imported_modules()
 

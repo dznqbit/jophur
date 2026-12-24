@@ -23,3 +23,9 @@ addopts = "-ra -q"
 testpaths = [
     "tests",
 ]
+
+[tool.coverage.run]
+source = ["lib/jophur"]
+
+[tool.coverage.report]
+show_missing = true

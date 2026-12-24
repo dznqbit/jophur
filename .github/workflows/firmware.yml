@@ -27,7 +27,7 @@ jobs:
         run: uv sync --locked
 
       - name: Tests
-        run: uv run pytest --cov=lib/jophur --cov-report=term
+        run: uv run pytest --cov
 
       - name: Lint
         # Regression guard: fails if the score drops. Raise as code is cleaned up.

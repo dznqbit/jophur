@@ -61,11 +61,14 @@ Rules:
 Run from `circuit-python/`:
 
 ```sh
-uv run pytest              # tests in tests/
+uv run pytest              # tests in tests/ (add --cov for coverage)
 ./script/deploy.sh         # copy code.py, lib/, setlists/ to /Volumes/CIRCUITPY
 ./script/read.sh           # copy code.py and lib/ back from the board
 ```
 
+- Tests run on desktop Python. `tests/conftest.py` mocks CircuitPython
+  built-ins and the vendored Adafruit `.mpy` libraries (`MOCK_MODULES`); add new
+  hardware imports there. `tests/import_test.py` checks every module imports.
 - Setlists are plain text in `circuit-python/setlists/`, one song per line.
   `code.py` loads `setlists/ftg.txt` at boot.
 - Pin assignments are documented in the `Readme.md` table; the schematic is
