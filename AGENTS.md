@@ -5,11 +5,11 @@ patches during a set. The repo has three parts:
 
 | Path | What |
 |-|-|
-| `circuit-python/` | Firmware (CircuitPython). `code.py` is the entry point; project code is in `lib/jophur/`; everything else in `lib/` is vendored Adafruit `.mpy` bundles. |
+| `firmware/` | Firmware (CircuitPython). `code.py` is the entry point; project code is in `lib/jophur/`; everything else in `lib/` is vendored Adafruit `.mpy` bundles. |
 | `kicad/` | Hardware: KiCad 10 project (`jophur.kicad_sch`, `jophur.kicad_pcb`). |
 | `case/` | Enclosure, written as build123d (Python CAD) code; exports STEP/DXF to `case/out/` for SendCutSend. |
 
-Python tooling in `circuit-python/` and `case/` is managed with
+Python tooling in `firmware/` and `case/` is managed with
 [uv](https://docs.astral.sh/uv/): each has its own `pyproject.toml` and
 `uv.lock`. Run `uv sync` once in each, then `uv run <cmd>`.
 
@@ -58,7 +58,7 @@ Rules:
 
 ## Firmware
 
-Run from `circuit-python/`:
+Run from `firmware/`:
 
 ```sh
 uv run pytest              # tests in tests/ (add --cov for coverage)
@@ -69,7 +69,7 @@ uv run pytest              # tests in tests/ (add --cov for coverage)
 - Tests run on desktop Python. `tests/conftest.py` mocks CircuitPython
   built-ins and the vendored Adafruit `.mpy` libraries (`MOCK_MODULES`); add new
   hardware imports there. `tests/import_test.py` checks every module imports.
-- Setlists are plain text in `circuit-python/setlists/`, one song per line.
+- Setlists are plain text in `firmware/setlists/`, one song per line.
   `code.py` loads `setlists/ftg.txt` at boot.
 - Pin assignments are documented in the `Readme.md` table; the schematic is
   becoming the source of truth for wiring. Keep the two in agreement.

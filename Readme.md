@@ -6,7 +6,7 @@ jophur is a lightweight MIDI message blaster, intended to solve the problem of q
 ## Repository Layout
 | Path | Contents |
 |-|-|
-| [`circuit-python/`](circuit-python/) | Firmware: `code.py`, the `lib/jophur` package, setlists, tests and deploy scripts |
+| [`firmware/`](firmware/) | Firmware: `code.py`, the `lib/jophur` package, setlists, tests and deploy scripts |
 | [`kicad/`](kicad/) | Hardware: KiCad 10 schematic and PCB for a custom board carrying the Feather RP2040 |
 | [`case/`](case/) | Enclosure CAD in [build123d](https://github.com/gumyr/build123d), for fabrication by SendCutSend |
 
@@ -51,9 +51,9 @@ Right now we have a hardcoded MIDI environment
 # Development
 ## Getting Started
 - Install [uv](https://docs.astral.sh/uv/)
-- In `circuit-python/`, run `uv sync` (installs pytest and [circup](https://github.com/adafruit/circup))
+- In `firmware/`, run `uv sync` (installs pytest and [circup](https://github.com/adafruit/circup))
 
-All commands below are run from `circuit-python/`.
+All commands below are run from `firmware/`.
 
 # Testing
 ```

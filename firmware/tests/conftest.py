@@ -12,7 +12,7 @@ from unittest.mock import MagicMock
 
 ROOT = Path(__file__).parents[1].resolve()
 
-# Firmware imports modules both as `lib.jophur.x` (needs the circuit-python/
+# Firmware imports modules both as `lib.jophur.x` (needs the firmware/
 # root on the path) and as `jophur.x` (on the board, lib/ is on the path).
 # Append, so the standard library still wins over lib/'s CircuitPython ports
 # (e.g. lib/asyncio).

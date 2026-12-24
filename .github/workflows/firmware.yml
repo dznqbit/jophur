@@ -4,11 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - "circuit-python/**"
+      - "firmware/**"
       - ".github/workflows/firmware.yml"
   pull_request:
     paths:
-      - "circuit-python/**"
+      - "firmware/**"
       - ".github/workflows/firmware.yml"
   workflow_dispatch:
 
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: circuit-python
+        working-directory: firmware
     steps:
       - uses: actions/checkout@v4
 
