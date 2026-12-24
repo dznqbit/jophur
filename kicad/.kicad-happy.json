@@ -1,0 +1,16 @@
+// kicad-happy project config. See the kicad-happy kicad skill's references/config-reference.md.
+{
+  "version": 1,
+  "project": {
+    "name": "jophur"
+  },
+  "design_intent": {
+    "product_class": "prototype",
+    "target_market": "hobby",
+    "operating_temp_range": [0, 40]
+  },
+  "analysis": {
+    "output_dir": "analysis",
+    "track_in_git": false
+  }
+}

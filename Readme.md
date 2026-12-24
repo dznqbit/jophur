@@ -3,10 +3,18 @@ _The control ring for your waxy congress_
 
 jophur is a lightweight MIDI message blaster, intended to solve the problem of quickly navigating between device patches on a setlist.
 
+## Repository Layout
+| Path | Contents |
+|-|-|
+| [`circuit-python/`](circuit-python/) | Firmware: `code.py`, the `lib/jophur` package, setlists, tests and deploy scripts |
+| [`kicad/`](kicad/) | Hardware: KiCad 10 schematic and PCB for a custom board carrying the Feather RP2040 |
+
 ## Software
 jophur is coded in [CircuitPython](https://github.com/adafruit/circuitpython), with libraries from [Adafruit](https://github.com/adafruit/Adafruit_CircuitPython_Bundle/).
 
 ## Hardware
+A custom PCB is in progress in [`kicad/`](kicad/); the schematic there is becoming the source of truth for wiring.
+
 - [Adafruit Feather M4 Express](https://learn.adafruit.com/adafruit-feather-m4-express-atsamd51)
 - [Adafruit Feather RP2040](https://learn.adafruit.com/adafruit-feather-rp2040-pico)
 
@@ -45,6 +53,8 @@ Right now we have a hardcoded MIDI environment
 - Install [pip](https://pypi.org/project/pip/)
 - Install [circup](https://github.com/adafruit/circup)
 - install [pytest](https://pytest.org/en/latest/getting-started.html)
+
+All commands below are run from `circuit-python/`.
 
 # Testing
 ```
