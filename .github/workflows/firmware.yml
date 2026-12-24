@@ -2,6 +2,7 @@ name: Firmware
 
 on:
   push:
+    branches: [main]
     paths:
       - "circuit-python/**"
       - ".github/workflows/firmware.yml"
