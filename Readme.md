@@ -3,10 +3,19 @@ _The control ring for your waxy congress_
 
 jophur is a lightweight MIDI message blaster, intended to solve the problem of quickly navigating between device patches on a setlist.
 
+## Repository Layout
+| Path | Contents |
+|-|-|
+| [`firmware/`](firmware/) | Firmware: `code.py`, the `lib/jophur` package, setlists, tests and deploy scripts |
+| [`kicad/`](kicad/) | Hardware: KiCad 10 schematic and PCB for a custom board carrying the Feather RP2040 |
+| [`case/`](case/) | Enclosure CAD in [build123d](https://github.com/gumyr/build123d), for fabrication by SendCutSend |
+
 ## Software
 jophur is coded in [CircuitPython](https://github.com/adafruit/circuitpython), with libraries from [Adafruit](https://github.com/adafruit/Adafruit_CircuitPython_Bundle/).
 
 ## Hardware
+A custom PCB is in progress in [`kicad/`](kicad/); the schematic there is becoming the source of truth for wiring.
+
 - [Adafruit Feather M4 Express](https://learn.adafruit.com/adafruit-feather-m4-express-atsamd51)
 - [Adafruit Feather RP2040](https://learn.adafruit.com/adafruit-feather-rp2040-pico)
 
@@ -41,19 +50,19 @@ Right now we have a hardcoded MIDI environment
 
 # Development
 ## Getting Started
-- Install [Python 3](https://www.python.org/downloads/)
-- Install [pip](https://pypi.org/project/pip/)
-- Install [circup](https://github.com/adafruit/circup)
-- install [pytest](https://pytest.org/en/latest/getting-started.html)
+- Install [uv](https://docs.astral.sh/uv/)
+- In `firmware/`, run `uv sync` (installs pytest and [circup](https://github.com/adafruit/circup))
+
+All commands below are run from `firmware/`.
 
 # Testing
 ```
-pytest
+uv run pytest
 ```
 
 #### with [rerun](https://github.com/alexch/rerun)
 ```
-rerun -p "*.py" -d lib,tests "pytest"
+rerun -p "*.py" -d lib,tests "uv run pytest"
 ```
 
 ### Deploy to Attached Python Board

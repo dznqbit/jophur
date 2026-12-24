@@ -1,0 +1,31 @@
+# Host-side tooling for the CircuitPython firmware. The firmware itself runs on
+# the board; these are only for tests and library management on the desktop.
+[project]
+name = "jophur-firmware"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "circup>=2",
+    "pytest-cov>=7.1.0",
+    "pylint>=4.1.5",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q"
+testpaths = [
+    "tests",
+]
+
+[tool.coverage.run]
+source = ["lib/jophur"]
+
+[tool.coverage.report]
+show_missing = true

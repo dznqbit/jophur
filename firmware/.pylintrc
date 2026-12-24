@@ -1,0 +1,33 @@
+[MAIN]
+# Firmware imports CircuitPython-only modules (board, keypad, displayio, ...)
+# that don't exist on the desktop.
+ignored-modules=
+    board,
+    alarm,
+    analogio,
+    busio,
+    digitalio,
+    displayio,
+    keypad,
+    rotaryio,
+    terminalio,
+    ulab,
+    usb_midi
+
+[MESSAGES CONTROL]
+disable=
+    import-error,
+    missing-docstring,
+    invalid-name,
+    too-many-instance-attributes,
+    too-few-public-methods,
+    too-many-arguments,
+    too-many-positional-arguments,
+    len-as-condition,
+    no-else-return,
+    simplifiable-if-statement,
+    duplicate-code,
+    no-name-in-module,
+    no-member,
+    consider-using-enumerate,
+    anomalous-backslash-in-string

@@ -1,0 +1,58 @@
+name: KiCad
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "kicad/**"
+      - ".github/workflows/kicad.yml"
+  pull_request:
+    paths:
+      - "kicad/**"
+      - ".github/workflows/kicad.yml"
+  workflow_dispatch:
+
+jobs:
+  schematic:
+    runs-on: ubuntu-latest
+    container:
+      image: kicad/kicad:10.0
+      options: --user root
+    defaults:
+      run:
+        working-directory: kicad
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version
+        run: kicad-cli version
+
+      - name: Install default library tables
+        # A fresh container has no global sym/fp-lib-table, so every stock
+        # library (power, Device, ...) reads as missing. Use KiCad's templates.
+        run: |
+          TEMPLATE=$(dirname "$(find /usr/share/kicad -name sym-lib-table -path '*template*' | head -1)")
+          echo "templates: $TEMPLATE"
+          CONF="$HOME/.config/kicad/10.0"
+          mkdir -p "$CONF"
+          cp "$TEMPLATE/sym-lib-table" "$TEMPLATE/fp-lib-table" "$CONF/"
+          ls -la "$CONF"
+
+      - name: ERC
+        run: |
+          mkdir -p ../out
+          kicad-cli sch erc --severity-all --exit-code-violations \
+            -o ../out/erc.rpt jophur.kicad_sch
+          cat ../out/erc.rpt
+
+      - name: Export schematic PDF and BOM
+        if: always()
+        run: |
+          kicad-cli sch export pdf -o ../out/jophur-schematic.pdf jophur.kicad_sch
+          kicad-cli sch export bom -o ../out/jophur-bom.csv jophur.kicad_sch
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kicad-schematic
+          path: out/

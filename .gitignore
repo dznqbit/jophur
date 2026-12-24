@@ -3,3 +3,21 @@
 copy.txt
 deploy.txt
 __pycache__
+
+kicad/.history
+kicad/~jophur.kicad_pro.lck
+kicad/jophur-backups
+
+# KiCad
+kicad/~*.lck
+kicad/fp-info-cache
+kicad/analysis/
+
+# Python envs (uv)
+.venv/
+
+# Case exports
+case/out/
+
+# Coverage
+.coverage
