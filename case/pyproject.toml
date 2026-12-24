@@ -1,0 +1,16 @@
+# Enclosure CAD (build123d). Exports go to out/ for SendCutSend.
+[project]
+name = "jophur-case"
+version = "0.1.0"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "build123d>=0.9",
+]
+
+[dependency-groups]
+dev = [
+    "ocp-vscode>=2",
+]
+
+[tool.uv]
+package = false

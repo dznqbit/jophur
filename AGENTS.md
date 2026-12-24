@@ -1,12 +1,17 @@
 # AGENTS.md
 
 jophur is a MIDI "message blaster" for quickly switching device
-patches during a set. The repo has two halves:
+patches during a set. The repo has three parts:
 
 | Path | What |
 |-|-|
 | `circuit-python/` | Firmware (CircuitPython). `code.py` is the entry point; project code is in `lib/jophur/`; everything else in `lib/` is vendored Adafruit `.mpy` bundles. |
 | `kicad/` | Hardware: KiCad 10 project (`jophur.kicad_sch`, `jophur.kicad_pcb`). |
+| `case/` | Enclosure, written as build123d (Python CAD) code; exports STEP/DXF to `case/out/` for SendCutSend. |
+
+Python tooling in `circuit-python/` and `case/` is managed with
+[uv](https://docs.astral.sh/uv/): each has its own `pyproject.toml` and
+`uv.lock`. Run `uv sync` once in each, then `uv run <cmd>`.
 
 ## Division of labor
 
@@ -56,7 +61,7 @@ Rules:
 Run from `circuit-python/`:
 
 ```sh
-python3 -m pytest          # tests in tests/ (pytest must be installed)
+uv run pytest              # tests in tests/
 ./script/deploy.sh         # copy code.py, lib/, setlists/ to /Volumes/CIRCUITPY
 ./script/read.sh           # copy code.py and lib/ back from the board
 ```
@@ -67,6 +72,22 @@ python3 -m pytest          # tests in tests/ (pytest must be installed)
   becoming the source of truth for wiring. Keep the two in agreement.
 - `boot_out.txt` is from an older Feather M4 Express; the PCB targets the
   Feather RP2040.
+
+## Case
+
+Run from `case/`:
+
+```sh
+uv run python <script>.py  # build the model, write STEP/DXF to out/
+```
+
+- The script is the master copy; STEP/DXF in `out/` are generated (gitignored).
+- Size the case from the board: `kicad-cli pcb export step` gives the PCB with
+  its parts, which the case script can import.
+- Viewing: the ocp_vscode VS Code extension (live preview from the script), or
+  open the exported STEP in FreeCAD.
+- Design within SendCutSend's published limits (bend radii, minimum flange,
+  hole-to-bend distance) for the chosen material and thickness.
 
 ## Git
 

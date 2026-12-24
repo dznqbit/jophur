@@ -8,6 +8,7 @@ jophur is a lightweight MIDI message blaster, intended to solve the problem of q
 |-|-|
 | [`circuit-python/`](circuit-python/) | Firmware: `code.py`, the `lib/jophur` package, setlists, tests and deploy scripts |
 | [`kicad/`](kicad/) | Hardware: KiCad 10 schematic and PCB for a custom board carrying the Feather RP2040 |
+| [`case/`](case/) | Enclosure CAD in [build123d](https://github.com/gumyr/build123d), for fabrication by SendCutSend |
 
 ## Software
 jophur is coded in [CircuitPython](https://github.com/adafruit/circuitpython), with libraries from [Adafruit](https://github.com/adafruit/Adafruit_CircuitPython_Bundle/).
@@ -49,21 +50,19 @@ Right now we have a hardcoded MIDI environment
 
 # Development
 ## Getting Started
-- Install [Python 3](https://www.python.org/downloads/)
-- Install [pip](https://pypi.org/project/pip/)
-- Install [circup](https://github.com/adafruit/circup)
-- install [pytest](https://pytest.org/en/latest/getting-started.html)
+- Install [uv](https://docs.astral.sh/uv/)
+- In `circuit-python/`, run `uv sync` (installs pytest and [circup](https://github.com/adafruit/circup))
 
 All commands below are run from `circuit-python/`.
 
 # Testing
 ```
-pytest
+uv run pytest
 ```
 
 #### with [rerun](https://github.com/alexch/rerun)
 ```
-rerun -p "*.py" -d lib,tests "pytest"
+rerun -p "*.py" -d lib,tests "uv run pytest"
 ```
 
 ### Deploy to Attached Python Board

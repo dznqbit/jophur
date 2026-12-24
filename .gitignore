@@ -12,3 +12,9 @@ kicad/jophur-backups
 kicad/~*.lck
 kicad/fp-info-cache
 kicad/analysis/
+
+# Python envs (uv)
+.venv/
+
+# Case exports
+case/out/
